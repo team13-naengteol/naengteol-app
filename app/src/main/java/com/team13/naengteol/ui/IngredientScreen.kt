@@ -40,7 +40,6 @@ import com.team13.naengteol.ui.components.PillButton
 import com.team13.naengteol.ui.components.YellowHeader
 import com.team13.naengteol.data.emojiOf
 
-private val ingredientSymbols = INGREDIENT_EMOJI
 
 @Composable
 fun IngredientScreen(
