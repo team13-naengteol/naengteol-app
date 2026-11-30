@@ -155,7 +155,7 @@ private fun IngredientCard(name: String, selected: Boolean, onCheckedChange: (Bo
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    ingredientSymbols[name] ?: "🥣",
+                    emojiOf(name),
                     modifier = Modifier.clearAndSetSemantics {},
                     style = MaterialTheme.typography.headlineSmall
                 )
