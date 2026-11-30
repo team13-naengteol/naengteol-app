@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.team13.naengteol.data.ALL_INGREDIENTS
 import com.team13.naengteol.ui.components.PillButton
 import com.team13.naengteol.ui.components.YellowHeader
-import com.team13.naengteol.data.INGREDIENT_EMOJI
+import com.team13.naengteol.data.emojiOf
 
 private val ingredientSymbols = INGREDIENT_EMOJI
 
