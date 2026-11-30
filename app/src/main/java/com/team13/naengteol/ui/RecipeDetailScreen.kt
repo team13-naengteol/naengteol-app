@@ -37,12 +37,11 @@ fun RecipeDetailScreen(
     onBack: () -> Unit
 ) {
     val recipe = findRecipe(recipeId)
-
     if (recipe == null) {
         Column(modifier = Modifier.fillMaxSize()) {
             YellowHeader(title = "레시피 상세", onBack = onBack)
             Text(
-                Text("레시피를 찾을 수 없어요."),
+                text = "레시피를 찾을 수 없어요.",
                 modifier = Modifier.padding(20.dp)
             )
         }
