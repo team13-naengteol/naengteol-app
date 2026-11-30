@@ -81,7 +81,7 @@ fun RecipeDetailScreen(
                 )
 
                 Text(
-                    text = "선택한 재료로 만들 수 있는 요리",
+                    text = if (missingCount == 0) "지금 있는 재료로 바로 만들 수 있어요" else "재료 ${missingCount}개만 더 있으면 만들 수 있어요",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.secondary
                 )
