@@ -1,5 +1,7 @@
 package com.team13.naengteol.ui
 
+// 담당: 빌구대이 (4번) — 레시피 상세 화면
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
