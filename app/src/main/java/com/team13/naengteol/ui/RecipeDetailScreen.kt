@@ -263,7 +263,7 @@ fun RecipeDetailScreen(
                                 Text(
                                     text = "STEP ${index + 1}",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = MaterialTheme.colorScheme.secondary
                                 )
 
                                 Text(
