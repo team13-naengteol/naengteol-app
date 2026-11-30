@@ -179,9 +179,15 @@ fun RecipeDetailScreen(
 
                             Spacer(modifier = Modifier.width(12.dp))
 
-                            MissingLabel(
-                                text = if (lacking) "부족" else "보유"
-                            )
+                            if (lacking) {
+                                MissingLabel(text = "부족")
+                            } else {
+                                Text(
+                                    text = "보유",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.secondary
+                                )
+                            }
                         }
                     }
                 }
