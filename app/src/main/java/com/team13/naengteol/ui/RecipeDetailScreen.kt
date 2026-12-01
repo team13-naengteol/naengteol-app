@@ -102,7 +102,7 @@ fun RecipeDetailScreen(
                         Text(
                             text = "보유 재료",
                             style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.secondary
                         )
 
                         Text(
