@@ -50,6 +50,7 @@ val INGREDIENT_EMOJI: Map<String, String> = mapOf(
 
 fun emojiOf(name: String): String =
     INGREDIENT_EMOJI[name] ?: "🍽️"
+
 val RECIPES: List<Recipe> = listOf(
     Recipe(
         id = 1,
@@ -57,12 +58,15 @@ val RECIPES: List<Recipe> = listOf(
         ingredients = listOf(
             IngredientAmount("달걀", "1개"),
             IngredientAmount("대파", "1/3대"),
-            IngredientAmount("밥", "1공기")
+            IngredientAmount("밥", "1공기"),
+            IngredientAmount("식용유", "1큰술"),
+            IngredientAmount("소금", "약간"),
+            IngredientAmount("후추", "약간")
         ),
         steps = listOf(
             "달걀과 대파를 준비해요.",
-            "대파와 달걀을 볶아 익혀요.",
-            "밥을 넣고 함께 볶아 완성해요."
+            "팬에 식용유를 두르고 대파와 달걀을 볶아요.",
+            "밥을 넣고 소금과 후추로 간을 맞춰 완성해요."
         )
     ),
     Recipe(
@@ -70,12 +74,14 @@ val RECIPES: List<Recipe> = listOf(
         name = "계란찜",
         ingredients = listOf(
             IngredientAmount("달걀", "3개"),
-            IngredientAmount("대파", "약간")
+            IngredientAmount("대파", "약간"),
+            IngredientAmount("소금", "1/3작은술"),
+            IngredientAmount("후추", "약간")
         ),
         steps = listOf(
             "달걀을 풀고 물을 조금 넣어 섞어요.",
-            "대파를 잘게 썰어 넣어요.",
-            "부드럽게 익혀 계란찜을 완성해요."
+            "소금과 후추로 간을 하고 대파를 넣어요.",
+            "약한 불에서 부드럽게 익혀 완성해요."
         )
     ),
     Recipe(
@@ -87,12 +93,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("두부", "1/2모"),
             IngredientAmount("양파", "1/2개"),
             IngredientAmount("대파", "약간"),
-            IngredientAmount("고춧가루", "1큰술")
+            IngredientAmount("고춧가루", "1큰술"),
+            IngredientAmount("식용유", "1큰술"),
+            IngredientAmount("소금", "약간")
         ),
         steps = listOf(
             "김치와 돼지고기, 양파를 준비해요.",
-            "재료를 냄비에 넣고 물을 부어 끓여요.",
-            "두부와 대파를 넣고 더 끓여 완성해요."
+            "냄비에 식용유를 두르고 돼지고기와 김치를 볶아요.",
+            "물을 넣고 끓인 뒤 두부와 대파, 고춧가루를 넣고 완성해요."
         )
     ),
     Recipe(
@@ -104,12 +112,15 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("대파", "약간"),
             IngredientAmount("당근", "1/3개"),
             IngredientAmount("마늘", "2쪽"),
-            IngredientAmount("참기름", "1큰술")
+            IngredientAmount("참기름", "1큰술"),
+            IngredientAmount("간장", "3큰술"),
+            IngredientAmount("설탕", "1큰술"),
+            IngredientAmount("후추", "약간")
         ),
         steps = listOf(
-            "소고기와 채소를 먹기 좋게 준비해요.",
-            "고기에 양념을 넣어 골고루 섞어요.",
-            "채소와 함께 익혀 완성해요."
+            "소고기와 채소를 먹기 좋은 크기로 준비해요.",
+            "간장 3큰술, 설탕 1큰술, 다진 마늘과 후추를 넣어 고기를 양념해요.",
+            "팬에 고기와 채소를 넣고 충분히 익힌 뒤 참기름을 넣어 완성해요."
         )
     ),
     Recipe(
@@ -121,12 +132,15 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("대파", "약간"),
             IngredientAmount("마늘", "2쪽"),
             IngredientAmount("고추장", "1큰술"),
-            IngredientAmount("고춧가루", "1큰술")
+            IngredientAmount("고춧가루", "1큰술"),
+            IngredientAmount("간장", "1큰술"),
+            IngredientAmount("설탕", "1큰술"),
+            IngredientAmount("식용유", "1큰술")
         ),
         steps = listOf(
-            "돼지고기와 채소를 준비해요.",
-            "고추장과 고춧가루로 양념해요.",
-            "고기와 채소를 함께 익혀 완성해요."
+            "돼지고기와 채소를 먹기 좋게 준비해요.",
+            "고추장, 고춧가루, 간장, 설탕, 다진 마늘을 넣어 양념해요.",
+            "팬에 식용유를 두르고 고기와 채소를 충분히 익혀 완성해요."
         )
     ),
     Recipe(
@@ -138,13 +152,16 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("양파", "1/2개"),
             IngredientAmount("깻잎", "약간"),
             IngredientAmount("떡", "한 줌"),
-            IngredientAmount("고추장", "1큰술"),
-            IngredientAmount("고춧가루", "1큰술")
+            IngredientAmount("고추장", "2큰술"),
+            IngredientAmount("고춧가루", "1큰술"),
+            IngredientAmount("간장", "1큰술"),
+            IngredientAmount("설탕", "1큰술"),
+            IngredientAmount("식용유", "1큰술")
         ),
         steps = listOf(
-            "닭고기와 채소를 준비해요.",
-            "닭고기를 양념에 버무려요.",
-            "채소와 떡을 넣고 충분히 익혀 완성해요."
+            "닭고기와 채소를 먹기 좋게 준비해요.",
+            "고추장, 고춧가루, 간장, 설탕을 섞어 닭고기에 양념해요.",
+            "팬에 식용유를 두르고 닭고기와 채소, 떡을 충분히 익혀 완성해요."
         )
     ),
     Recipe(
@@ -157,12 +174,13 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("당근", "1/3개"),
             IngredientAmount("달걀", "1개"),
             IngredientAmount("고추장", "1큰술"),
-            IngredientAmount("참기름", "1큰술")
+            IngredientAmount("참기름", "1큰술"),
+            IngredientAmount("식용유", "1큰술")
         ),
         steps = listOf(
-            "채소를 준비하고 각각 익혀요.",
-            "밥 위에 채소와 달걀을 올려요.",
-            "고추장과 참기름을 넣고 비벼 완성해요."
+            "시금치와 콩나물, 당근을 준비해 각각 익혀요.",
+            "팬에 식용유를 두르고 달걀을 부쳐요.",
+            "밥 위에 채소와 달걀을 올리고 고추장과 참기름을 넣어 비벼 완성해요."
         )
     ),
     Recipe(
@@ -172,12 +190,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("삼겹살", "200g"),
             IngredientAmount("마늘", "3쪽"),
             IngredientAmount("깻잎", "약간"),
-            IngredientAmount("청양고추", "1개")
+            IngredientAmount("청양고추", "1개"),
+            IngredientAmount("소금", "약간"),
+            IngredientAmount("후추", "약간")
         ),
         steps = listOf(
-            "삼겹살과 곁들일 재료를 준비해요.",
-            "삼겹살을 충분히 익혀요.",
-            "마늘과 채소를 곁들여 완성해요."
+            "삼겹살과 마늘, 채소를 준비해요.",
+            "삼겹살을 팬에 올려 앞뒤로 충분히 익혀요.",
+            "소금과 후추로 간을 하고 마늘과 채소를 곁들여 완성해요."
         )
     ),
     Recipe(
@@ -188,12 +208,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("김치", "1컵"),
             IngredientAmount("돼지고기", "100g"),
             IngredientAmount("양파", "1/2개"),
-            IngredientAmount("대파", "약간")
+            IngredientAmount("대파", "약간"),
+            IngredientAmount("식용유", "1큰술"),
+            IngredientAmount("설탕", "1/2큰술")
         ),
         steps = listOf(
-            "두부와 김치, 채소를 준비해요.",
-            "김치와 돼지고기, 양파를 볶아요.",
-            "두부를 데워 볶은 김치와 함께 완성해요."
+            "두부와 김치, 돼지고기, 채소를 준비해요.",
+            "팬에 식용유를 두르고 돼지고기와 김치, 양파를 볶아요.",
+            "설탕으로 간을 맞추고 데운 두부와 함께 담아 완성해요."
         )
     ),
     Recipe(
@@ -203,12 +225,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("김치", "1/2포기"),
             IngredientAmount("돼지고기", "200g"),
             IngredientAmount("양파", "1/2개"),
-            IngredientAmount("대파", "약간")
+            IngredientAmount("대파", "약간"),
+            IngredientAmount("고춧가루", "1큰술"),
+            IngredientAmount("설탕", "1/2큰술")
         ),
         steps = listOf(
             "김치와 돼지고기, 채소를 준비해요.",
-            "재료를 냄비에 넣고 물을 부어요.",
-            "재료가 부드러워질 때까지 익혀 완성해요."
+            "냄비에 김치와 돼지고기, 양파, 물을 넣고 끓여요.",
+            "고춧가루와 설탕을 넣고 재료가 부드러워질 때까지 익혀 완성해요."
         )
     ),
     Recipe(
@@ -219,12 +243,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("김치", "1/2컵"),
             IngredientAmount("햄", "50g"),
             IngredientAmount("달걀", "1개"),
-            IngredientAmount("대파", "약간")
+            IngredientAmount("대파", "약간"),
+            IngredientAmount("식용유", "1큰술"),
+            IngredientAmount("설탕", "1/2큰술")
         ),
         steps = listOf(
             "김치와 햄, 대파를 준비해요.",
-            "김치와 햄, 대파를 볶아요.",
-            "밥을 넣고 볶은 뒤 달걀을 곁들여 완성해요."
+            "팬에 식용유를 두르고 김치와 햄, 대파를 볶아요.",
+            "밥과 설탕을 넣고 볶은 뒤 달걀을 곁들여 완성해요."
         )
     ),
     Recipe(
@@ -236,12 +262,13 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("애호박", "1/2개"),
             IngredientAmount("감자", "1개"),
             IngredientAmount("양파", "1/2개"),
-            IngredientAmount("청양고추", "1개")
+            IngredientAmount("청양고추", "1개"),
+            IngredientAmount("소금", "약간")
         ),
         steps = listOf(
-            "채소와 두부를 먹기 좋게 썰어요.",
+            "채소와 두부를 먹기 좋은 크기로 썰어요.",
             "냄비에 물과 된장을 넣고 끓여요.",
-            "채소와 두부를 넣고 익혀 완성해요."
+            "채소와 두부를 넣고 익힌 뒤 소금으로 간을 맞춰 완성해요."
         )
     ),
     Recipe(
@@ -250,12 +277,14 @@ val RECIPES: List<Recipe> = listOf(
         ingredients = listOf(
             IngredientAmount("달걀", "3개"),
             IngredientAmount("대파", "약간"),
-            IngredientAmount("당근", "약간")
+            IngredientAmount("당근", "약간"),
+            IngredientAmount("식용유", "1큰술"),
+            IngredientAmount("소금", "약간")
         ),
         steps = listOf(
             "달걀을 풀고 대파와 당근을 잘게 썰어 섞어요.",
-            "달걀물을 나누어 익혀가며 말아요.",
-            "먹기 좋은 크기로 썰어 완성해요."
+            "소금으로 간을 하고 팬에 식용유를 둘러 달걀물을 나누어 익혀요.",
+            "달걀을 돌돌 말아 먹기 좋은 크기로 썰어 완성해요."
         )
     ),
     Recipe(
@@ -268,12 +297,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("라면", "1개"),
             IngredientAmount("두부", "1/2모"),
             IngredientAmount("대파", "약간"),
-            IngredientAmount("고춧가루", "1큰술")
+            IngredientAmount("고춧가루", "1큰술"),
+            IngredientAmount("고추장", "1큰술"),
+            IngredientAmount("간장", "1큰술")
         ),
         steps = listOf(
-            "햄, 소시지, 김치와 채소를 준비해요.",
-            "재료를 냄비에 넣고 국물을 끓여요.",
-            "두부와 라면을 넣고 충분히 익혀 완성해요."
+            "햄과 소시지, 김치, 두부, 대파를 준비해요.",
+            "냄비에 재료와 물을 넣고 고춧가루, 고추장, 간장을 넣어 끓여요.",
+            "라면을 넣고 면이 익을 때까지 끓여 완성해요."
         )
     ),
     Recipe(
@@ -285,12 +316,13 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("양배추", "약간"),
             IngredientAmount("대파", "약간"),
             IngredientAmount("고추장", "2큰술"),
-            IngredientAmount("고춧가루", "1큰술")
+            IngredientAmount("고춧가루", "1큰술"),
+            IngredientAmount("설탕", "1큰술")
         ),
         steps = listOf(
             "떡과 어묵, 채소를 준비해요.",
-            "물에 고추장과 고춧가루를 풀어 끓여요.",
-            "떡과 어묵, 채소를 넣고 익혀 완성해요."
+            "물에 고추장과 고춧가루, 설탕을 넣고 끓여요.",
+            "떡과 어묵, 채소를 넣고 양념이 배도록 익혀 완성해요."
         )
     ),
     Recipe(
@@ -301,12 +333,13 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("김치", "1컵"),
             IngredientAmount("두부", "1/2모"),
             IngredientAmount("양파", "1/2개"),
-            IngredientAmount("대파", "약간")
+            IngredientAmount("대파", "약간"),
+            IngredientAmount("고춧가루", "1큰술")
         ),
         steps = listOf(
             "김치와 양파, 두부를 준비해요.",
-            "김치와 양파를 냄비에 넣고 끓여요.",
-            "참치와 두부, 대파를 넣고 더 끓여 완성해요."
+            "냄비에 김치와 양파, 물을 넣고 끓여요.",
+            "참치와 두부, 대파, 고춧가루를 넣고 더 끓여 완성해요."
         )
     ),
     Recipe(
@@ -315,12 +348,15 @@ val RECIPES: List<Recipe> = listOf(
         ingredients = listOf(
             IngredientAmount("어묵", "150g"),
             IngredientAmount("양파", "1/2개"),
-            IngredientAmount("당근", "약간")
+            IngredientAmount("당근", "약간"),
+            IngredientAmount("식용유", "1큰술"),
+            IngredientAmount("간장", "1큰술"),
+            IngredientAmount("설탕", "1/2큰술")
         ),
         steps = listOf(
-            "어묵과 채소를 먹기 좋게 썰어요.",
-            "어묵과 채소를 함께 볶아요.",
-            "양념을 넣고 골고루 섞어 완성해요."
+            "어묵과 양파, 당근을 먹기 좋은 크기로 썰어요.",
+            "팬에 식용유를 두르고 어묵과 채소를 볶아요.",
+            "간장 1큰술과 설탕 1/2큰술을 넣고 골고루 볶아 완성해요."
         )
     ),
     Recipe(
@@ -329,12 +365,14 @@ val RECIPES: List<Recipe> = listOf(
         ingredients = listOf(
             IngredientAmount("감자", "2개"),
             IngredientAmount("당근", "약간"),
-            IngredientAmount("양파", "1/2개")
+            IngredientAmount("양파", "1/2개"),
+            IngredientAmount("간장", "3큰술"),
+            IngredientAmount("설탕", "1큰술")
         ),
         steps = listOf(
-            "감자와 채소를 먹기 좋게 썰어요.",
-            "재료와 양념을 냄비에 넣어요.",
-            "재료가 부드러워질 때까지 조려 완성해요."
+            "감자와 당근, 양파를 먹기 좋은 크기로 썰어요.",
+            "냄비에 재료와 물, 간장 3큰술, 설탕 1큰술을 넣어요.",
+            "양념이 배고 감자가 부드러워질 때까지 조려 완성해요."
         )
     ),
     Recipe(
@@ -343,12 +381,13 @@ val RECIPES: List<Recipe> = listOf(
         ingredients = listOf(
             IngredientAmount("콩나물", "150g"),
             IngredientAmount("대파", "약간"),
-            IngredientAmount("마늘", "2쪽")
+            IngredientAmount("마늘", "2쪽"),
+            IngredientAmount("소금", "약간")
         ),
         steps = listOf(
             "콩나물과 대파, 마늘을 준비해요.",
             "냄비에 물과 콩나물을 넣고 끓여요.",
-            "마늘과 대파를 넣고 익혀 완성해요."
+            "마늘과 대파를 넣고 소금으로 간을 맞춰 완성해요."
         )
     ),
     Recipe(
@@ -359,12 +398,14 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("무", "150g"),
             IngredientAmount("대파", "약간"),
             IngredientAmount("마늘", "2쪽"),
-            IngredientAmount("참기름", "1큰술")
+            IngredientAmount("참기름", "1큰술"),
+            IngredientAmount("간장", "1큰술"),
+            IngredientAmount("소금", "약간")
         ),
         steps = listOf(
             "소고기와 무, 대파를 준비해요.",
-            "소고기와 무를 냄비에 넣고 볶아요.",
-            "물을 넣고 끓인 뒤 마늘과 대파를 넣어 완성해요."
+            "냄비에 참기름을 두르고 소고기와 무를 볶아요.",
+            "물을 넣고 끓인 뒤 마늘과 대파, 간장을 넣고 소금으로 간을 맞춰 완성해요."
         )
     ),
     Recipe(
@@ -377,12 +418,15 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("양파", "1/2개"),
             IngredientAmount("버섯", "한 줌"),
             IngredientAmount("돼지고기", "100g"),
-            IngredientAmount("참기름", "1큰술")
+            IngredientAmount("참기름", "1큰술"),
+            IngredientAmount("간장", "2큰술"),
+            IngredientAmount("설탕", "1큰술"),
+            IngredientAmount("식용유", "1큰술")
         ),
         steps = listOf(
             "당면과 채소, 돼지고기를 준비해요.",
-            "각 재료를 충분히 익혀요.",
-            "당면과 재료를 함께 섞고 참기름을 넣어 완성해요."
+            "팬에 식용유를 두르고 돼지고기와 채소를 각각 볶아요.",
+            "익힌 당면에 간장과 설탕을 넣고 재료를 섞은 뒤 참기름을 넣어 완성해요."
         )
     ),
     Recipe(
@@ -395,14 +439,11 @@ val RECIPES: List<Recipe> = listOf(
             IngredientAmount("대파", "약간")
         ),
         steps = listOf(
-            "대파를 준비해요.",
-            "라면을 조리법에 따라 끓여요.",
+            "대파를 먹기 좋게 썰어요.",
+            "냄비에 물을 끓이고 라면을 조리법에 따라 익혀요.",
             "달걀과 치즈, 대파를 넣어 완성해요."
         )
     )
 )
 
 fun findRecipe(id: Int): Recipe? = RECIPES.find { it.id == id }
-    // TODO: 닭갈비, 김치찌개, 계란찜, 불고기, 제육볶음, 비빔밥, 삼겹살구이, 두부김치, 김치찜
-    //       id는 2, 3, 4 ... 순서대로
-
