@@ -1,10 +1,9 @@
 package com.team13.naengteol.ui
 
 // 담당: 뭉흐오르길우수흐자르갈 (3번) — 추천 메뉴 화면
-// 지금은 작동 확인용 최소 버전. 디자인은 자유롭게 바꾸되 함수 모양은 유지하기
+// 디자인 통합(공통 테마·공통 부품 적용): 윤정민 (1번)
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,39 +15,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.team13.naengteol.data.emojiOf
 import com.team13.naengteol.logic.recommend
-
-// BRAND COLORS
-private val BabyYellow = Color(0xFFFFF0B5)
-private val Cream = Color(0xFFFFFCF5)
-private val Ink = Color(0xFF302E29)
-private val Muted = Color(0xFF969087)
-private val SoftYellow = Color(0xFFFFF7DC)
-private val Coral = Color(0xFFCF7961)
-private val BorderSoft = Color(0xFFF0EDE5)
+import com.team13.naengteol.ui.components.MissingLabel
+import com.team13.naengteol.ui.components.NaengteolCard
+import com.team13.naengteol.ui.components.YellowHeader
+import com.team13.naengteol.ui.theme.NaengteolTheme
 
 @Composable
 fun RecommendationScreen(
@@ -56,393 +44,118 @@ fun RecommendationScreen(
     onRecipeClick: (Int) -> Unit,
     onBack: () -> Unit
 ) {
-    val results = remember(selected) {
-        recommend(selected)
-    }
+    val results = remember(selected) { recommend(selected) }
+    val colors = MaterialTheme.colorScheme
 
-    Scaffold(
-        containerColor = Cream,
-        modifier = Modifier.fillMaxSize()
-    ) { padding ->
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(colors.background)
+            .verticalScroll(rememberScrollState())
+    ) {
+        // 상단 노란 영역 + 내 재료
+        YellowHeader(
+            title = "오늘 뭐 먹지?",
+            subtitle = "냉장고 속 재료로 맛있는 한 끼를 만들어 봐요.",
+            onBack = onBack,
+            bottomContent = { SelectedIngredients(selected) }
+        )
 
+        // 추천 목록
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = padding.calculateBottomPadding())
-                .verticalScroll(rememberScrollState())
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(top = 24.dp, bottom = 32.dp)
         ) {
-
-            // HEADER
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = BabyYellow,
-                shape = RoundedCornerShape(
-                    bottomStart = 34.dp,
-                    bottomEnd = 34.dp
-                )
-            ) {
-                Column(
-                    modifier = Modifier
-                        .statusBarsPadding()
-                        .padding(horizontal = 24.dp)
-                        .padding(top = 12.dp, bottom = 26.dp)
-                ) {
-
-                    // TOP NAVIGATION
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        TextButton(onClick = onBack) {
-                            Text(
-                                text = "← 뒤로",
-                                color = Ink,
-                                fontWeight = FontWeight.Medium
-                            )
-                        }
-
-                        Spacer(Modifier.weight(1f))
-
-                        Text(
-                            text = "NAENGTEOL",
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Ink,
-                            style = MaterialTheme.typography.labelLarge,
-                            letterSpacing = 2.sp
-                        )
-                    }
-
-                    Spacer(Modifier.height(24.dp))
-                    YellowHeader(
-                        title = "오늘 뭐 먹지?",
-                        subtitle = "냉장고 속 재료로 맛있는 한 끼를 만들어 봐요.",
-                        onBack = onBack
-                    ) {
-// 여기에 "내 재료" 카드 옮기기
-                    }
-
-                    // INGREDIENT SECTION
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(22.dp),
-                        color = Color.White
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(18.dp)
-                        ) {
-
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = "MY INGREDIENTS",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = Muted,
-                                    fontWeight = FontWeight.Bold,
-                                    letterSpacing = 1.sp
-                                )
-
-                                Spacer(Modifier.weight(1f))
-
-                                Text(
-                                    text = "${selected.size} ITEMS",
-                                    color = Ink,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-
-                            Spacer(Modifier.height(14.dp))
-
-                            if (selected.isEmpty()) {
-                                Text(
-                                    text = "아직 선택한 재료가 없어요.",
-                                    color = Muted,
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                            } else {
-                                Row(
-                                    modifier = Modifier.horizontalScroll(
-                                        rememberScrollState()
-                                    ),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    selected.sorted().forEach { ingredient ->
-                                        Surface(
-                                            shape = CircleShape,
-                                            color = SoftYellow
-                                        ) {
-                                            Text(
-                                                text = ingredient,
-                                                modifier = Modifier.padding(
-                                                    horizontal = 14.dp,
-                                                    vertical = 9.dp
-                                                ),
-                                                color = Ink,
-                                                style = MaterialTheme.typography.labelLarge,
-                                                fontWeight = FontWeight.Medium
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(text = "추천 메뉴", style = MaterialTheme.typography.headlineSmall)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = "소금·간장 같은 기본 양념은 있다고 가정했어요.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.onSurfaceVariant
+                    )
+                }
+                Surface(shape = CircleShape, color = colors.primaryContainer) {
+                    Text(
+                        text = "${results.size}개",
+                        modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onPrimaryContainer
+                    )
                 }
             }
 
-            // MAIN CONTENT
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 30.dp, bottom = 32.dp)
-            ) {
+            Spacer(Modifier.height(20.dp))
 
-                // SECTION TITLE
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(
-                            text = "추천 메뉴",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Ink
-                        )
-
-                        Spacer(Modifier.height(5.dp))
-
-                        Text(
-                            text = "당신의 재료로 만든 오늘의 추천",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Muted
-                        )
-                    }
-
-                    Spacer(Modifier.weight(1f))
-
-                    Surface(
-                        color = SoftYellow,
-                        shape = CircleShape
-                    ) {
-                        Text(
-                            text = "${results.size}개",
-                            modifier = Modifier.padding(
-                                horizontal = 13.dp,
-                                vertical = 8.dp
-                            ),
-                            color = Ink,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(22.dp))
-
-                if (results.isEmpty()) {
-
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(26.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color.White
-                        ),
-                        elevation = CardDefaults.cardElevation(
-                            defaultElevation = 0.dp
-                        )
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp)
-                                .padding(vertical = 32.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-
-                            // CUSTOM PLATE ILLUSTRATION
-                            Box(
-                                modifier = Modifier
-                                    .size(112.dp)
-                                    .background(
-                                        SoftYellow,
-                                        CircleShape
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Surface(
-                                    modifier = Modifier.size(76.dp),
-                                    color = Color.White,
-                                    shape = CircleShape,
-                                    shadowElevation = 2.dp
-                                ) {
-                                    Box(
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            text = "🍳",
-                                            style = MaterialTheme.typography.headlineLarge
-                                        )
-                                    }
-                                }
-                            }
-
-                            Spacer(Modifier.height(24.dp))
-
-                            Text(
-                                text = "아직 추천 메뉴가 없어요",
-                                color = Ink,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-
-                            Spacer(Modifier.height(9.dp))
-
-                            Text(
-                                text = "재료를 조금 더 선택하면\n맛있는 메뉴를 찾아드릴게요.",
-                                color = Muted,
-                                style = MaterialTheme.typography.bodyMedium,
-                                lineHeight = MaterialTheme.typography.bodyMedium.lineHeight,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                            )
-
-                            Spacer(Modifier.height(20.dp))
-
-                            Surface(
-                                shape = CircleShape,
-                                color = BabyYellow
-                            ) {
-                                Text(
-                                    text = "맛있는 한 끼를 준비해 봐요",
-                                    modifier = Modifier.padding(
-                                        horizontal = 18.dp,
-                                        vertical = 11.dp
-                                    ),
-                                    color = Ink,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                            }
-                        }
-                    }
-
-                } else {
-
-                    // RECIPE CARDS
+            if (results.isEmpty()) {
+                EmptyRecommendation()
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     results.forEach { r ->
-
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 16.dp)
-                                .clickable {
-                                    onRecipeClick(r.recipe.id)
-                                },
-                            shape = RoundedCornerShape(24.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = Color.White
-                            ),
-                            elevation = CardDefaults.cardElevation(
-                                defaultElevation = 1.dp
-                            )
+                        NaengteolCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = { onRecipeClick(r.recipe.id) }
                         ) {
-
-                            Column(
-                                modifier = Modifier.padding(20.dp)
-                            ) {
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                // 대표 재료 이모지 (첫 번째 재료 기준)
+                                Box(
+                                    modifier = Modifier
+                                        .size(68.dp)
+                                        .background(colors.secondaryContainer, RoundedCornerShape(16.dp)),
+                                    contentAlignment = Alignment.Center
                                 ) {
-
-                                    // TEMPORARY FOOD IMAGE
-                                    Box(
-                                        modifier = Modifier
-                                            .size(76.dp)
-                                            .background(
-                                                SoftYellow,
-                                                RoundedCornerShape(18.dp)
-                                            ),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            text = "🍳",
-                                            style = MaterialTheme.typography.displaySmall
-                                        )
-                                    }
-
-                                    Spacer(Modifier.width(16.dp))
-
-                                    Column(
-                                        modifier = Modifier.weight(1f)
-                                    ) {
-                                        Text(
-                                            text = r.recipe.name,
-                                            style = MaterialTheme.typography.titleMedium,
-                                            fontWeight = FontWeight.Bold,
-                                            color = Ink
-                                        )
-
-                                        Spacer(Modifier.height(7.dp))
-
-                                        Text(
-                                            text = "${r.owned.size}개 재료 보유",
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = Muted
-                                        )
-
-                                        Spacer(Modifier.height(8.dp))
-
-                                        Text(
-                                            text = "자세히 보기  →",
-                                            color = Ink,
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
+                                    Text(
+                                        text = emojiOf(r.recipe.ingredients.firstOrNull()?.name ?: ""),
+                                        style = MaterialTheme.typography.headlineMedium
+                                    )
                                 }
 
-                                Spacer(Modifier.height(16.dp))
+                                Spacer(Modifier.width(14.dp))
 
-                                HorizontalDivider(color = BorderSoft)
+                                Column(Modifier.weight(1f)) {
+                                    Text(text = r.recipe.name, style = MaterialTheme.typography.titleMedium)
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(
+                                        text = "보유 재료 ${r.owned.size}개 · 부족한 재료 ${r.missing.size}개",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant
+                                    )
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        text = "자세히 보기 →",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = colors.secondary
+                                    )
+                                }
+                            }
 
-                                Spacer(Modifier.height(14.dp))
+                            Spacer(Modifier.height(10.dp))
+                            HorizontalDivider(color = colors.outlineVariant)
+                            Spacer(Modifier.height(10.dp))
 
+                            Text(
+                                text = "보유 재료",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.onSurfaceVariant
+                            )
+                            Text(
+                                text = r.owned.joinToString(" · "),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+
+                            Spacer(Modifier.height(8.dp))
+
+                            if (r.missing.isNotEmpty()) {
+                                MissingLabel(text = "부족한 재료 · ${r.missing.joinToString(", ")}")
+                            } else {
                                 Text(
-                                    text = "보유 재료",
-                                    color = Muted,
+                                    text = "✓ 지금 있는 재료로 바로 만들 수 있어요",
                                     style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold
+                                    color = colors.secondary
                                 )
-
-                                Spacer(Modifier.height(6.dp))
-
-                                Text(
-                                    text = r.owned.joinToString(" · "),
-                                    color = Ink,
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-
-                                if (r.missing.isNotEmpty()) {
-                                    Spacer(Modifier.height(12.dp))
-
-                                    Text(
-                                        text = "추천 필요  ·  ${r.missing.joinToString(", ")}",
-                                        color = Coral,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                } else {
-                                    Spacer(Modifier.height(12.dp))
-
-                                    Text(
-                                        text = "✓ 모든 재료를 가지고 있어요!",
-                                        color = Color(0xFF66866A),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
                             }
                         }
                     }
@@ -452,36 +165,95 @@ fun RecommendationScreen(
     }
 }
 
+/** 상단 노란 영역 안의 "내 재료" 흰 카드 */
 @Composable
-private fun YellowHeader(
-    title: String,
-    subtitle: String,
-    onBack: () -> Unit,
-    content: @Composable () -> Unit = {}
-) {
-    Column {
-        Text(
-            text = title,
-            color = Ink,
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.ExtraBold
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = subtitle,
-            color = Ink.copy(alpha = 0.7f),
-            style = MaterialTheme.typography.bodyMedium
-        )
-        content()
+private fun SelectedIngredients(selected: Set<String>) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = colors.surfaceContainerLowest
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "내 재료",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(text = "${selected.size}개", style = MaterialTheme.typography.labelMedium)
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            if (selected.isEmpty()) {
+                Text(
+                    text = "아직 선택한 재료가 없어요.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant
+                )
+            } else {
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    selected.sorted().forEach { name ->
+                        Surface(shape = CircleShape, color = colors.secondaryContainer) {
+                            Text(
+                                text = "${emojiOf(name)} $name",
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = colors.onSecondaryContainer
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** 추천 결과가 없을 때 */
+@Composable
+private fun EmptyRecommendation() {
+    val colors = MaterialTheme.colorScheme
+    NaengteolCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(96.dp)
+                    .background(colors.secondaryContainer, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = "🍳", style = MaterialTheme.typography.headlineLarge)
+            }
+            Spacer(Modifier.height(18.dp))
+            Text(text = "아직 추천 메뉴가 없어요", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "재료를 조금 더 선택하면\n맛있는 메뉴를 찾아드릴게요.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun RecommendationScreenPreview() {
-    RecommendationScreen(
-        selected = setOf("달걀", "대파", "밥"),
-        onRecipeClick = {},
-        onBack = {}
-    )
+    NaengteolTheme {
+        RecommendationScreen(
+            selected = setOf("달걀", "대파", "밥"),
+            onRecipeClick = {},
+            onBack = {}
+        )
+    }
 }
