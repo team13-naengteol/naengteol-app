@@ -1,6 +1,7 @@
 package com.team13.naengteol.ui
 
 // 담당: 빌구대이 (4번) — 레시피 상세 화면
+// API 레시피 사진·열량·출처 표시, 재료 이름 맞추기 적용: 윤정민 (1번)
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +26,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.team13.naengteol.data.findRecipe
-import com.team13.naengteol.logic.BASIC_SEASONINGS
+import com.team13.naengteol.logic.isBasicSeasoning
+import com.team13.naengteol.logic.isOwned
+import com.team13.naengteol.ui.components.RemoteImage
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import com.team13.naengteol.ui.components.YellowHeader
 import com.team13.naengteol.ui.components.NaengteolCard
 import com.team13.naengteol.ui.components.MissingLabel
@@ -49,11 +54,11 @@ fun RecipeDetailScreen(
     }
 
     val availableCount = recipe.ingredients.count {
-        it.name in selected || it.name in BASIC_SEASONINGS
+        isOwned(it.name, selected) || isBasicSeasoning(it.name)
     }
 
     val missingCount = recipe.ingredients.count {
-        it.name !in selected && it.name !in BASIC_SEASONINGS
+        !isOwned(it.name, selected) && !isBasicSeasoning(it.name)
     }
 
     Column(
@@ -71,6 +76,18 @@ fun RecipeDetailScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
 
+            // 요리 사진 (API 레시피만)
+            recipe.imageUrl?.let { url ->
+                RemoteImage(
+                    url = url,
+                    contentDescription = recipe.name,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                )
+            }
+
             // Recipe title
             Column(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -86,6 +103,17 @@ fun RecipeDetailScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.secondary
                 )
+
+                if (recipe.fromApi) {
+                    Text(
+                        text = listOfNotNull(
+                            recipe.calories?.let { "열량 ${it}kcal" },
+                            "출처: 식품의약품안전처 식품안전나라"
+                        ).joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
             // Ingredient summary
@@ -154,8 +182,8 @@ fun RecipeDetailScreen(
 
                     recipe.ingredients.forEach { ing ->
                         val lacking =
-                            ing.name !in selected &&
-                                    ing.name !in BASIC_SEASONINGS
+                            !isOwned(ing.name, selected) &&
+                                    !isBasicSeasoning(ing.name)
 
                         Row(
                             modifier = Modifier
