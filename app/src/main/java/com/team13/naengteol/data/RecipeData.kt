@@ -446,4 +446,6 @@ val RECIPES: List<Recipe> = listOf(
     )
 )
 
-fun findRecipe(id: Int): Recipe? = RECIPES.find { it.id == id }
+// 우리 레시피에 없으면 API 레시피에서 찾기 (API 레시피는 100000번부터)
+fun findRecipe(id: Int): Recipe? =
+    RECIPES.find { it.id == id } ?: RecipeRepository.findApiRecipe(id)

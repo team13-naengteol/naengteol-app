@@ -17,11 +17,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.team13.naengteol.data.IngredientStore
+import com.team13.naengteol.data.RecipeRepository
 import com.team13.naengteol.ui.IngredientScreen
 import com.team13.naengteol.ui.RecipeDetailScreen
 import com.team13.naengteol.ui.RecommendationScreen
@@ -59,7 +63,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun NaengteolApp(modifier: Modifier = Modifier) {
     var screen by remember { mutableStateOf<Screen>(Screen.Ingredient) }
-    var lastSelected by remember { mutableStateOf(setOf<String>()) } // 뒤로 왔을 때 체크 유지용
+    val context = LocalContext.current
+    // 마지막으로 선택한 재료를 불러와서 시작 (앱을 껐다 켜도 그대로)
+    var lastSelected by remember { mutableStateOf(IngredientStore.loadSelected(context)) }
+
+    // 앱 시작할 때 식품안전나라 API 레시피를 미리 불러오기 (실패하면 우리 레시피 22개만 사용)
+    LaunchedEffect(Unit) { RecipeRepository.loadApiRecipes() }
 
     // 휴대폰의 뒤로가기 버튼
     BackHandler(enabled = screen != Screen.Ingredient) {
