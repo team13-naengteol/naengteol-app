@@ -13,7 +13,8 @@ data class RecommendResult(
 )
 
 // 기본 양념: 부족한 재료로 표시하지 않음
-val BASIC_SEASONINGS: Set<String> = setOf("소금", "식용유", "간장", "설탕", "후추")
+// 물은 양념은 아니지만 어느 집에나 있으니 함께 "있다"고 봐요. (윤정민 1번 추가)
+val BASIC_SEASONINGS: Set<String> = setOf("소금", "식용유", "간장", "설탕", "후추", "물")
 
 /**
  * 레시피 재료 이름이 내가 고른 재료와 같은지

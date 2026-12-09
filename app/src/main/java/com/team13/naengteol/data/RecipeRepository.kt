@@ -74,6 +74,8 @@ internal fun parseIngredients(text: String): List<IngredientAmount> =
     text.split('\n', ',')
         .map { part -> part.trim() }
         .map { part -> if (':' in part) part.substringAfter(':').trim() else part }
+        // "재료 파프리카(10g)", "[양념] 간장 1큰술"처럼 앞에 붙은 소제목을 떼요.
+        .map { part -> part.replace(SECTION_LABEL, "").trim() }
         .filter { part ->
             part.isNotEmpty() &&
                 (part.any { it.isDigit() } || "약간" in part || "적당" in part || "조금" in part)
@@ -94,6 +96,11 @@ internal fun parseIngredients(text: String): List<IngredientAmount> =
         .distinctBy { it.name }
 
 private val VAGUE_AMOUNTS = listOf("적당량", "적당히", "약간", "조금", "소량")
+
+/** 재료 앞에 붙는 소제목. 괄호로 감쌌거나 뒤에 띄어쓰기가 있을 때만 떼요. ("양념게장"은 그대로) */
+private val SECTION_LABEL = Regex(
+    """^(?:[\[(<【]\s*(?:주재료|부재료|양념장|양념|재료|소스|고명)\s*[\])>】]|(?:주재료|부재료|양념장|양념|재료|소스|고명)(?=\s))\s*[:：]?\s*"""
+)
 
 /** "1. 두부를 썬다.a" → "두부를 썬다." (앞 번호와 끝에 붙은 영어 글자 정리) */
 internal fun cleanStep(step: String): String =
